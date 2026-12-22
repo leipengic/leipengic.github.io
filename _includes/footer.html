@@ -1,0 +1,10 @@
+<div class="container footer-inner">
+  <div class="footer-social">
+    {% if site.social.links %}
+      {% for link in site.social.links %}
+        <a class="footer-link" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+      {% endfor %}
+    {% endif %}
+  </div>
+  <p class="footer-copy">© {{ 'now' | date: "%Y" }} {{ site.title }} · {{ site.subtitle }}</p>
+</div>

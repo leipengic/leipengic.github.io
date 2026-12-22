@@ -1,52 +1,75 @@
 # 小雨田的博客（leipengic.github.io）
 
-基于 **Jekyll + jekyll-theme-chirpy** 主题构建的个人博客，部署于 GitHub Pages，绑定自定义域名 **hyx.leipeng.us.kg**。
+基于 **Jekyll 4** 构建的个人博客，采用**自研现代极简深色主题**（无第三方主题依赖），部署于 GitHub Pages，绑定自定义域名 **hyx.leipeng.us.kg**。
 
-- 主题：[jekyll-theme-chirpy](https://github.com/cotes2020/jekyll-theme-chirpy)
-- 部署：GitHub Actions（`build_type: workflow`）自动构建并发布，每次 push 到 `main` 分支即触发
-- 内容：Markdown 写作，文章位于 `_posts/`，导航页位于 `_tabs/`
+- 构建引擎：Jekyll（`Gemfile` 中仅一个依赖）
+- 部署：GitHub Actions 自动构建并发布，push 到 `main` 分支即触发
+- 内容：Markdown 写作，文章在 `_posts/`，导航页在 `_tabs/`
 
 ## 目录结构
 
 ```
 leipengic.github.io/
 ├── .github/workflows/pages.yml   # GitHub Actions：构建 + 部署到 Pages
-├── .gitignore                    # 忽略 Jekyll/Chirpy 构建产物
+├── .gitignore                    # 忽略 Jekyll 构建产物
 ├── CNAME                         # 自定义域名 hyx.leipeng.us.kg
-├── Gemfile                       # 依赖：jekyll + jekyll-theme-chirpy
-├── _config.yml                   # 站点配置（主题、社交链接、分页、tabs 集合）
+├── Gemfile                       # 依赖：jekyll（唯一依赖）
+├── _config.yml                   # 站点配置（标题、社交链接、tabs 集合、文章链接规则）
+├── _layouts/                     # 页面布局（自研主题核心）
+│   ├── default.html              # 基础骨架（页头 + 内容 + 页脚）
+│   ├── home.html                 # 首页（Hero + 最新文章）
+│   ├── post.html                 # 文章页（标题、元信息、正文）
+│   ├── page.html                 # 通用页面（关于等）
+│   └── archive.html              # 归档页（按年份自动分组）
+├── _includes/                    # 公共片段
+│   ├── head.html                 # 元信息与样式引入
+│   ├── header.html               # 页头导航
+│   ├── footer.html               # 页脚社交链接
+│   └── post_list.html            # 文章列表项
 ├── _posts/                       # 博客文章（Markdown，文件名 yyyy-mm-dd-slug.md）
-│   └── 2026-09-01-blog-launch.md
-├── _tabs/                        # 顶部导航静态页（Chirpy collection）
+├── _tabs/                        # 顶部导航静态页
 │   ├── about.md                  # 关于页（中文），/about/
 │   └── archive.md                # 归档页，/archive/
-├── assets/img/avatar.jpg         # 头像（原 stock-photo.jpg 重命名）
+├── _templates/                   # 文章模板（Jekyll 不会构建此目录，仅供复制）
+│   └── 新文章模板.md
+├── assets/
+│   ├── css/main.css              # 深色极简主题样式
+│   ├── js/main.js                # 阅读进度条
+│   └── img/avatar.jpg            # 头像 / 站点图标
 ├── index.md                      # 首页（layout: home）
-├── index-en.md                   # 关于页（英文），/index-en.html
+├── index-en.md                   # 英文关于页，/index-en.html
 └── README.md
 ```
 
-## 主要第三方依赖
+## 写博客指南（像写 Word 一样写作、一键发布）
 
-站点基于 Ruby 生态构建，依赖集中在 `Gemfile`。
+本站没有数据库，文章就是仓库里的 Markdown 文件。写作到发布共三步：
 
-### 站点构建与主题
+**1. 新建文章**
+把 `_templates/新文章模板.md` 复制一份到 `_posts/`，重命名为 `日期-标题.md`，例如 `2026-12-22-我的新文章.md`。
 
-| 依赖 | 在项目中做的事 | 为什么选它 |
-|---|---|---|
-| `jekyll` | 把 `_posts/` 的 Markdown、`_tabs/` 的导航页和 `_config.yml` 编译成静态站点 | GitHub Pages 原生支持 Jekyll，无需自建构建链；Markdown 写作 + 静态输出，维护成本最低 |
-| `jekyll-theme-chirpy` | 提供整套页面布局、代码高亮、暗色/亮色切换、搜索与归档能力 | 主题成熟、文档完善，中文排版与博客所需功能开箱即用，不必从零写布局 |
+**2. 像写 Word 一样写**
+用任意编辑器打开这个 `.md` 文件直接写正文，推荐两种所见即所得的方式：
 
-### 配套服务
+- **WebStorm**：打开 Markdown 文件后，右上侧开启 **Preview / 分屏预览**，边写边看渲染效果，格式所见即所得；
+- **Typora**：直接编辑，实时渲染，最接近"写 Word"的体验。
 
-| 服务 | 作用 |
-|---|---|
-| GitHub Actions | `build_type: workflow` 模式下自动 `bundle exec jekyll b`，产物发布到 Pages |
-| GitHub Pages | 站点托管，绑定 `CNAME` 中的自定义域名 hyx.leipeng.us.kg |
+文件顶部的 `title`、`date`、`categories`、`tags` 按模板填好即可，不用懂代码。
 
-> 组件版本：`jekyll ~> 4.3`、`jekyll-theme-chirpy ~> 7.0`（以 `Gemfile` 为准）。
+**3. 一键发布**
+在仓库根目录执行：
 
-## 本地预览
+```bash
+git add _posts/你的新文章.md
+git commit -m "新增文章：标题"
+git push
+```
+
+push 成功后，GitHub Actions 自动构建并把文章发布上线，无需其他操作。
+
+## 本地预览（可选）
+
+需要本机装有 Ruby 环境时：
 
 ```bash
 bundle install
@@ -54,65 +77,15 @@ bundle exec jekyll s -d "_site" --trace
 # 浏览器打开 http://127.0.0.1:4000
 ```
 
-## 常用操作
-
-- **新增文章**：在 `_posts/` 下新建 `yyyy-mm-dd-slug.md`，开头 front matter 用 `layout: post`。
-- **新增导航页**：在 `_tabs/` 下新建 `.md`，设置 `permalink` 即可出现在顶部导航。
-- **修改社交链接**：编辑 `_config.yml` 的 `social.links`（B站、微信公众号等）。
-- **切换主题色**：`_config.yml` 的 `theme_mode: light | dark`。
-
 ## 部署说明
 
-仓库 Pages 的 Build source 已设为 **GitHub Actions**。推送 `main` 后，Actions 自动执行 `bundle exec jekyll b -d "_site"` 并将产物发布到 GitHub Pages。
+仓库 Pages 的 Build source 为 **GitHub Actions**。推送 `main` 后，Actions 自动执行 `bundle exec jekyll b -d "_site"` 并发布。
 
-## 鸣谢（Acknowledgments）
+## 主题定制
 
-感谢以下开源项目与工具（图标均取自官方站点 / CDN）：
-
-<table>
-  <tr>
-    <td align="center" width="140">
-      <a href="https://github.com/cotes2020">
-        <img src="https://github.com/cotes2020.png?size=120" width="64" height="64" alt="cotes2020" /><br />
-        <sub><b>cotes2020</b></sub>
-      </a>
-      <br />
-      <sub><a href="https://github.com/cotes2020/jekyll-theme-chirpy">jekyll-theme-chirpy</a> 作者</sub>
-    </td>
-    <td align="center" width="140">
-      <a href="https://jekyllrb.com/">
-        <img src="https://jekyllrb.com/img/logo-2x.png" width="64" height="64" alt="Jekyll" /><br />
-        <sub><b>Jekyll</b></sub>
-      </a>
-      <br />
-      <sub>静态站点生成器</sub>
-    </td>
-    <td align="center" width="140">
-      <a href="https://www.jetbrains.com/idea/">
-        <img src="https://resources.jetbrains.com/storage/products/intellij-idea/img/meta/intellij-idea_logo_300x300.png" width="64" height="64" alt="IntelliJ IDEA" /><br />
-        <sub><b>IntelliJ IDEA</b></sub>
-      </a>
-      <br />
-      <sub>JetBrains 出品</sub>
-    </td>
-    <td align="center" width="140">
-      <a href="https://www.jetbrains.com/pycharm/">
-        <img src="https://resources.jetbrains.com/storage/products/pycharm/img/meta/pycharm_logo_300x300.png" width="64" height="64" alt="PyCharm" /><br />
-        <sub><b>PyCharm</b></sub>
-      </a>
-      <br />
-      <sub>JetBrains 出品</sub>
-    </td>
-  </tr>
-</table>
-
-| 项目 / 服务 | 贡献 | 许可证 / 说明 |
-|---|---|---|
-| [jekyll](https://github.com/jekyll/jekyll) | 站点构建引擎 | MIT |
-| [jekyll-theme-chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) | 主题、布局与博客功能 | MIT |
-| [GitHub Pages](https://pages.github.com/) | 站点托管 | 免费服务，遵循 GitHub 服务条款 |
-| [GitHub Actions](https://github.com/features/actions) | 自动构建与发布 | 免费额度内使用，遵循 GitHub 服务条款 |
-| [JetBrains](https://www.jetbrains.com/) | 提供 IntelliJ IDEA / PyCharm 等开发工具 | 商业授权（开源项目可申请免费许可证） |
+- **配色 / 字体**：全部集中在 `assets/css/main.css` 顶部的 `:root` 设计变量中，改一个变量即换全局色调；
+- **社交链接**：编辑 `_config.yml` 的 `social.links`（label 为显示文字，url 为链接）；
+- **导航页**：在 `_tabs/` 新建 `.md` 并设置 `permalink`，然后在 `_includes/header.html` 加一行导航链接。
 
 > 自定义域名 `hyx.leipeng.us.kg` 由 [nic.us.kg](https://nic.us.kg/) 提供。
 > 文章中若引用他人内容，均在各篇 `front matter` 或正文注明出处。

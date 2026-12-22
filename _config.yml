@@ -1,5 +1,4 @@
 # ===== 基础信息 =====
-theme: jekyll-theme-chirpy
 title: 小雨田的博客
 subtitle: 建筑企业信息化转型 · 数字赋能技术
 description: 建筑企业信息化转型、数字赋能技术研究 | 小雨田的个人博客
@@ -7,27 +6,22 @@ url: "https://hyx.leipeng.us.kg"
 baseurl: ""
 lang: zh-CN
 timezone: Asia/Shanghai
-locale: zh-CN
 
-# 文章永久链接在下方 defaults 中仅对 posts 设置，避免影响 tabs 页面
-
-# ===== 主题外观：light / dark =====
-theme_mode: light
-
-# ===== 社交链接（Chirpy 自动识别图标；请替换占位符）=====
+# ===== 社交链接（页脚展示，label 为显示文字）=====
 social:
   name: leipengic
   email: leipengic@example.com
   links:
-    - https://github.com/leipengic
-    - https://space.bilibili.com/你的UID
-    - https://weixin.qq.com/r/你的公众号二维码或主页
+    - label: GitHub
+      url: https://github.com/leipengic
+    - label: B站
+      url: https://space.bilibili.com/你的UID
+    - label: 微信
+      url: https://weixin.qq.com/r/你的公众号二维码或主页
 
-# ===== 分页 =====
-paginate: 10
-paginate_path: /page/:num/
+# ===== Chirpy 不需要的项已移除：theme / theme_mode / paginate =====
 
-# ===== Chirpy 需要的 tabs 集合（用于顶部导航）=====
+# ===== 导航页集合（顶部导航：关于 / 归档）=====
 collections:
   tabs:
     output: true
@@ -42,3 +36,5 @@ defaults:
       type: "posts"
     values:
       permalink: /:year/:month/:day/:title.html
+
+# ===== 文章永久链接说明：仅对 posts 生效，不影响 tabs 页面 =====

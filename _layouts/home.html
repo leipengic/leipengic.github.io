@@ -1,0 +1,20 @@
+---
+layout: default
+---
+
+<section class="hero">
+  <p class="hero-eyebrow">PERSONAL BLOG</p>
+  <h1 class="hero-title">{{ site.title }}</h1>
+  <p class="hero-subtitle">{{ site.subtitle }}</p>
+  <p class="hero-desc">{{ site.description }}</p>
+</section>
+
+<section class="latest">
+  <h2 class="section-title">最新文章</h2>
+  {% assign latest_posts = site.posts | sort: "date" | reverse | first: 5 %}
+  {% if latest_posts.size > 0 %}
+    {% include post_list.html posts=latest_posts %}
+  {% else %}
+    <p class="empty-hint">还没有文章，去 <code>_posts/</code> 写下第一篇吧。</p>
+  {% endif %}
+</section>

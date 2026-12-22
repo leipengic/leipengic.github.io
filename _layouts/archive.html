@@ -1,0 +1,30 @@
+---
+layout: default
+---
+
+<section class="archive">
+  <h1 class="page-title">归档</h1>
+
+  {%- assign posts_sorted = site.posts | sort: "date" | reverse -%}
+  {%- if posts_sorted.size > 0 -%}
+    {%- assign current_year = "" -%}
+    {%- for post in posts_sorted -%}
+        {%- assign post_year = post.date | date: "%Y" -%}
+        {%- unless current_year == post_year -%}
+          {%- unless forloop.first -%}
+            </ul>
+          {%- endunless -%}
+          <h2 class="year-heading">{{ post_year }}</h2>
+          <ul class="archive-list">
+        {%- endunless -%}
+        {%- assign current_year = post_year -%}
+        <li class="archive-item">
+          <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
+          <a class="archive-link" href="{{ post.url }}">{{ post.title }}</a>
+        </li>
+      {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="empty-hint">还没有文章，去 <code>_posts/</code> 写下第一篇吧。</p>
+    {%- endif -%}
+</section>
