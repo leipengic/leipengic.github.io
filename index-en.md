@@ -15,7 +15,7 @@ permalink: /index-en.html
       <p><b>Certification: Certified Information Security Engineer (CISP-CISE)</b></p>
       <p><b>E-mail: leip9@outlook.com</b></p>
       <p><b>Address: Heilongjiang University of Science and Technology (Songbei District, Harbin)</b></p>
-      <a href="/">中文版</a>
+      <a href="/about/">中文版</a>
     </td>
     <td width="25%">
       <img src="/assets/img/avatar.jpg?v=20261222" width="100%">
@@ -85,11 +85,37 @@ Heilongjiang University of Science and Technology · Public Utilities Management
 > Although not a computer science major, I have accumulated full-stack digital construction experience covering network security, OA systems, WAN architecture, and data management through 6 years of practical informatization work at central SOEs, and hold the national CISP-CISE certification.
 
 ### Certifications
-| Certificate | Issuing Authority | No. | Validity |
-| --- | --- | --- | --- |
-| Certified Information Security Engineer (CISP-CISE) | China Information Technology Security Evaluation Center (CNITSEC) | CNITSEC2024CISE15241 | 2024.08 — 2027.08 |
-| Assistant Engineer (Engineering Professional Technical Post) | China Construction Seventh Bureau Second Construction Co., Ltd. | Jian Qi Er Ren [2025] No. 228 | Appointed from 2025.08 |
-| Key Business Personnel Qualification (Confidentiality Track) | China State Construction Engineering Corporation | 00007456 | — |
+
+<table>
+  <thead>
+    <tr>
+      <th>Certificate</th>
+      <th>Issuing Authority</th>
+      <th>No.</th>
+      <th>Validity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Certified Information Security Engineer (CISP-CISE)</td>
+      <td>China Information Technology Security Evaluation Center (CNITSEC)</td>
+      <td>CNITSEC2024CISE15241</td>
+      <td>2024.08 — 2027.08</td>
+    </tr>
+    <tr>
+      <td>Assistant Engineer (Engineering Professional Technical Post)</td>
+      <td>China Construction Seventh Bureau Second Construction Co., Ltd.</td>
+      <td>Jian Qi Er Ren [2025] No. 228</td>
+      <td>Appointed from 2025.08</td>
+    </tr>
+    <tr>
+      <td>Key Business Personnel Qualification (Confidentiality Track)</td>
+      <td>China State Construction Engineering Corporation</td>
+      <td>00007456</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Technical Skills
 - **Network security**: Sangfor AC (internet behavior management) / AF (next-generation firewall) policy configuration and ACL management; security incident emergency response (attack-defense drills / key-period protection / phishing email handling / domain hijacking handling)

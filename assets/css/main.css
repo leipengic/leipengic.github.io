@@ -616,6 +616,7 @@ img {
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
+  padding: 0 24px;
 }
 
 .footer-social {
@@ -623,6 +624,7 @@ img {
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
+  margin-left: auto;
 }
 
 .footer-link {
