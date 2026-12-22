@@ -85,9 +85,11 @@ Heilongjiang University of Science and Technology · Public Utilities Management
 > Although not a computer science major, I have accumulated full-stack digital construction experience covering network security, OA systems, WAN architecture, and data management through 6 years of practical informatization work at central SOEs, and hold the national CISP-CISE certification.
 
 ### Certifications
-- **Certified Information Security Engineer (CISP-CISE)**: China Information Technology Security Evaluation Center (CNITSEC), No. CNITSEC2024CISE15241, valid 2024.08 — 2027.08
-- **Assistant Engineer (Engineering Professional Technical Post)**: China Construction Seventh Bureau Second Construction Co., Ltd., Ref. Jian Qi Er Ren [2025] No. 228, appointed from 2025.08
-- **Key Business Personnel Qualification (Confidentiality Track)**: China State Construction Engineering Corporation, No. 00007456
+| Certificate | Issuing Authority | No. | Validity |
+| --- | --- | --- | --- |
+| Certified Information Security Engineer (CISP-CISE) | China Information Technology Security Evaluation Center (CNITSEC) | CNITSEC2024CISE15241 | 2024.08 — 2027.08 |
+| Assistant Engineer (Engineering Professional Technical Post) | China Construction Seventh Bureau Second Construction Co., Ltd. | Jian Qi Er Ren [2025] No. 228 | Appointed from 2025.08 |
+| Key Business Personnel Qualification (Confidentiality Track) | China State Construction Engineering Corporation | 00007456 | — |
 
 ### Technical Skills
 - **Network security**: Sangfor AC (internet behavior management) / AF (next-generation firewall) policy configuration and ACL management; security incident emergency response (attack-defense drills / key-period protection / phishing email handling / domain hijacking handling)
