@@ -15,9 +15,9 @@ social:
     - label: GitHub
       url: https://github.com/leipengic
     - label: B站
-      url: https://space.bilibili.com/你的UID
+      url: https://space.bilibili.com/440171301
     - label: 微信
-      url: https://weixin.qq.com/r/你的公众号二维码或主页
+      img: /assets/img/wechat_qrcode.jpg
 
 # ===== Chirpy 不需要的项已移除：theme / theme_mode / paginate =====
 

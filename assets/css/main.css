@@ -555,6 +555,20 @@ img {
   background: var(--accent-soft);
 }
 
+.footer-qr {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-soft);
+}
+
+.footer-link:hover .footer-qr {
+  border-color: var(--accent);
+}
+
 .footer-copy {
   font-size: 12.5px;
   color: var(--text-muted);

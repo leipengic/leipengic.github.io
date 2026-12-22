@@ -2,7 +2,11 @@
   <div class="footer-social">
     {% if site.social.links %}
       {% for link in site.social.links %}
-        <a class="footer-link" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+        {% if link.img %}
+          <a class="footer-link" href="{{ link.img | relative_url }}" target="_blank" rel="noopener" title="{{ link.label }}"><img class="footer-qr" src="{{ link.img | relative_url }}" alt="{{ link.label }}"></a>
+        {% else %}
+          <a class="footer-link" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+        {% endif %}
       {% endfor %}
     {% endif %}
   </div>
