@@ -5,26 +5,34 @@ layout: default
 <section class="archive">
   <h1 class="page-title">归档</h1>
 
-  {%- assign posts_sorted = site.posts | sort: "date" | reverse -%}
-  {%- if posts_sorted.size > 0 -%}
-    {%- assign current_year = "" -%}
-    {%- for post in posts_sorted -%}
-        {%- assign post_year = post.date | date: "%Y" -%}
-        {%- unless current_year == post_year -%}
-          {%- unless forloop.first -%}
+  <div class="sections-grid">
+    {% for section in site.sections %}
+      {% assign section_posts = site.posts | where: "tags", section.tag | sort: "date" | reverse %}
+      <div class="section-col">
+        <h2 class="section-title">{{ section.name }}</h2>
+        <p class="section-desc">{{ section.desc }}</p>
+        {% if section_posts.size > 0 %}
+          {% assign current_year = "" %}
+          {% for post in section_posts %}
+            {% assign post_year = post.date | date: "%Y" %}
+            {% unless current_year == post_year %}
+              {% unless forloop.first %}
+                </ul>
+              {% endunless %}
+              <h3 class="year-heading">{{ post_year }}</h3>
+              <ul class="archive-list">
+            {% endunless %}
+            {% assign current_year = post_year %}
+            <li class="archive-item">
+              <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
+              <a class="archive-link" href="{{ post.url }}">{{ post.title }}</a>
+            </li>
+          {% endfor %}
             </ul>
-          {%- endunless -%}
-          <h2 class="year-heading">{{ post_year }}</h2>
-          <ul class="archive-list">
-        {%- endunless -%}
-        {%- assign current_year = post_year -%}
-        <li class="archive-item">
-          <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
-          <a class="archive-link" href="{{ post.url }}">{{ post.title }}</a>
-        </li>
-      {%- endfor -%}
-      </ul>
-    {%- else -%}
-      <p class="empty-hint">还没有文章，去 <code>_posts/</code> 写下第一篇吧。</p>
-    {%- endif -%}
+        {% else %}
+          <p class="empty-hint">该栏目暂无文章。</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
 </section>

@@ -9,20 +9,27 @@ layout: default
   <p class="hero-desc">{{ site.description }}</p>
 </section>
 
-<section class="latest">
-  <h2 class="section-title">最新文章</h2>
-  {% assign posts_sorted = site.posts | sort: "date" | reverse %}
-  {% if posts_sorted.size > 0 %}
-    <ul class="post-list">
-      {% for post in posts_sorted %}
-        {% if forloop.index > 5 %}{% break %}{% endif %}
-        <li class="post-list-item">
-          <time class="post-list-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-          <a class="post-list-title" href="{{ post.url }}">{{ post.title }}</a>
-        </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p class="empty-hint">还没有文章，去 <code>_posts/</code> 写下第一篇吧。</p>
-  {% endif %}
+<section class="sections">
+  <div class="sections-grid">
+    {% for section in site.sections %}
+      {% assign section_posts = site.posts | where: "tags", section.tag | sort: "date" | reverse %}
+      <div class="section-col">
+        <h2 class="section-title">{{ section.name }}</h2>
+        <p class="section-desc">{{ section.desc }}</p>
+        {% if section_posts.size > 0 %}
+          <ul class="section-posts">
+            {% for post in section_posts %}
+              {% if forloop.index > 5 %}{% break %}{% endif %}
+              <li class="section-post-item">
+                <time class="section-post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+                <a class="section-post-link" href="{{ post.url }}">{{ post.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty-hint">该栏目暂无文章。</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
 </section>
