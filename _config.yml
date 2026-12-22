@@ -1,7 +1,7 @@
 # ===== 基础信息 =====
 title: 小雨田的博客
-subtitle: 建筑企业信息化转型 · 数字赋能技术
-description: 建筑企业信息化转型、数字赋能技术研究 | 小雨田的个人博客
+subtitle: 青衣翼张，纵横无相。
+description: 小雨天的个人博客，红尘纷扰，我的自留地。
 url: "https://hyx.leipeng.us.kg"
 baseurl: ""
 lang: zh-CN
@@ -27,15 +27,15 @@ social:
 
 # ===== 栏目（首页/归档页三栏，文章按 tags 中含栏目标签即归入对应栏目）=====
 sections:
-  - name: 技术实践
-    desc: 小人物建筑企业信息化转型、数字赋能的踩坑与复盘
-    tag: 技术实践
   - name: 工作思考
-    desc: 央企工作的方法论与工具
+    desc: 工作的方法论与工具，譬如AI
     tag: 工作思考
   - name: 生活随笔
     desc: 考证、读书和一些不务正业的爱好
     tag: 生活随笔
+  - name: 技术实践
+    desc: 文科生的一些倒腾记录
+    tag: 技术实践
 
 # ===== 导航页集合（顶部导航：关于 / 归档）=====
 collections:
