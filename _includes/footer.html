@@ -4,9 +4,9 @@
     {% if site.social.links %}
       {% for link in site.social.links %}
         {% if link.img %}
-          <a class="footer-link" href="{{ link.img | relative_url }}" target="_blank" rel="noopener" title="{{ link.label }}"><img class="footer-qr" src="{{ link.img | relative_url }}" alt="{{ link.label }}"></a>
+          <span class="footer-link"><img class="footer-qr" src="{{ link.img | relative_url }}" alt="{{ link.label }}"></span>
         {% else %}
-          <a class="footer-link" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+          <span class="footer-link">{{ link.label }}</span>
         {% endif %}
       {% endfor %}
     {% endif %}
