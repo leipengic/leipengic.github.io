@@ -11,9 +11,17 @@ layout: default
 
 <section class="latest">
   <h2 class="section-title">最新文章</h2>
-  {% assign latest_posts = site.posts | sort: "date" | reverse | first: 5 %}
-  {% if latest_posts.size > 0 %}
-    {% include post_list.html posts=latest_posts %}
+  {% assign posts_sorted = site.posts | sort: "date" | reverse %}
+  {% if posts_sorted.size > 0 %}
+    <ul class="post-list">
+      {% for post in posts_sorted %}
+        {% if forloop.index > 5 %}{% break %}{% endif %}
+        <li class="post-list-item">
+          <time class="post-list-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+          <a class="post-list-title" href="{{ post.url }}">{{ post.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
   {% else %}
     <p class="empty-hint">还没有文章，去 <code>_posts/</code> 写下第一篇吧。</p>
   {% endif %}
