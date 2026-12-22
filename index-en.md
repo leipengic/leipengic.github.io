@@ -11,7 +11,7 @@ permalink: /index-en.html
       <h1>leipengic</h1>
       <p><b>Bachelor</b></p>
       <p><b>Heilongjiang University of Science and Technology, School of Management</b></p>
-      <p><b>E-mail： ***@***.******.***</b></p>
+      <p><b>E-mail： leip9@outlook.com</b></p>
       <p><b>Address: Heilongjiang University of Science and Technology (Songbei District, Harbin)</b></p>
       <a href="/">中文版</a>
     </td>
@@ -24,7 +24,7 @@ permalink: /index-en.html
 
 ---
 
-Rainfield, male, Junior Political Engineer, CISP certified, 5 years experience in construction industry, proficient in information system O&M of central construction SOE.
+Rainfield, male, Assistant Engineer, CISP certified, 5 years experience in construction industry, proficient in information system O&M of central construction SOE.
 
 ---
 

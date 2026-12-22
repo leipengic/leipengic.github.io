@@ -9,8 +9,8 @@ permalink: /about/
 # 小雨田 / leipengic
 
 - 学历：本科 · 黑龙江科技大学管理学院
-- 职称：初级政工师 · CISP 持证人员
-- 邮箱：***@***.******.***
+- 职称：助理工程师 · CISP 持证人员
+- 邮箱：leip9@outlook.com
 - 地址：黑龙江科技大学（哈尔滨市松北区）
 
 [English Version](/index-en.html)
