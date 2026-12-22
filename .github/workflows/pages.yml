@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -35,9 +35,18 @@ jobs:
           bundle exec jekyll b -d "_site" --trace 2>&1 | tee /tmp/jekyll_build.log
         env:
           JEKYLL_ENV: production
-      - name: 输出构建日志到 Job Summary
+      - name: 输出构建日志到 Job Summary 并推送回仓库
         if: always()
-        run: cat /tmp/jekyll_build.log >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          cat /tmp/jekyll_build.log >> "$GITHUB_STEP_SUMMARY"
+          cp /tmp/jekyll_build.log build_log.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build_log.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: 构建日志快照 [skip ci]"
+            git push
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
