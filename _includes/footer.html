@@ -1,4 +1,5 @@
 <div class="container footer-inner">
+  <p class="footer-copy">© {{ 'now' | date: "%Y" }} {{ site.title }} · {{ site.subtitle }}</p>
   <div class="footer-social">
     {% if site.social.links %}
       {% for link in site.social.links %}
@@ -10,5 +11,4 @@
       {% endfor %}
     {% endif %}
   </div>
-  <p class="footer-copy">© {{ 'now' | date: "%Y" }} {{ site.title }} · {{ site.subtitle }}</p>
 </div>
