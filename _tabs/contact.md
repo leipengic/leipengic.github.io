@@ -6,7 +6,7 @@ permalink: /contact/
 
 ## 媒体矩阵
 
-无论是建筑信息化的实践探讨，还是技术问题的请教交流，都欢迎随时通过以下方式找到我。
+欢迎随时通过以下方式找到我。
 
 <div class="contact-grid">
   <a class="contact-card" id="contact-mail">
@@ -51,8 +51,6 @@ permalink: /contact/
     {% endif %}
   {% endfor %}
 </div>
-
-> 扫码或点击卡片均可联系，添加微信请备注来意。欢迎同行交流建筑信息化与数字赋能实践。
 
 <script>
   (function () {

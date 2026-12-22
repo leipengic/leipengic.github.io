@@ -20,7 +20,7 @@ social:
       url: https://www.zhihu.com/people/nan-ming-qing-rou
     - label: 微博
       url: https://weibo.com/u/7487463809
-    - label: 微信
+    - label: 微信公众号
       img: /assets/img/wechat_qrcode.jpg
 
 # ===== Chirpy 不需要的项已移除：theme / theme_mode / paginate =====
