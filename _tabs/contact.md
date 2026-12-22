@@ -9,13 +9,13 @@ permalink: /contact/
 无论是建筑信息化的实践探讨，还是技术问题的请教交流，都欢迎随时通过以下方式找到我。
 
 <div class="contact-grid">
-  <a class="contact-card" href="mailto:{{ site.social.email }}">
+  <a class="contact-card" id="contact-mail">
     <div class="contact-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.5 7.5 8.5 5.8 8.5-5.8"/></svg>
     </div>
     <div class="contact-body">
       <h3>邮箱</h3>
-      <p>{{ site.social.email }}</p>
+      <p id="contact-mail-addr">邮箱地址加载中…</p>
     </div>
   </a>
 
@@ -53,3 +53,18 @@ permalink: /contact/
 </div>
 
 > 扫码或点击卡片均可联系，添加微信请备注来意。欢迎同行交流建筑信息化与数字赋能实践。
+
+<script>
+  (function () {
+    // 邮箱地址以字符串拼接方式写入，规避 Cloudflare 邮件地址混淆
+    var addr = 'leip9' + '@' + 'outlook' + '.com';
+    var card = document.getElementById('contact-mail');
+    if (card) {
+      card.setAttribute('href', 'mailto:' + addr);
+    }
+    var p = document.getElementById('contact-mail-addr');
+    if (p) {
+      p.textContent = addr;
+    }
+  })();
+</script>
