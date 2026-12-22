@@ -31,10 +31,9 @@ Rainfield, male, Assistant Engineer, with 6 years of experience in the construct
 ---
 
 ### Latest News
-1. Has a fiancée who is lovely but annoying
-2. Works in Suzhou, Jiangsu
-3. Obtained CISP certificate
-4. Bought a domestic car
+1. A married person
+2. Working in Urumqi, Xinjiang
+3. Ready to earnestly take on the windmill of life for my little family
 
 ### Research Directions
 - Work: Digital transformation and digital empowerment technology for construction enterprises
