@@ -4,7 +4,7 @@ layout: page
 permalink: /about/
 ---
 
-<img class="avatar" src="/assets/img/avatar.jpg" alt="小雨田">
+<img class="avatar" src="/assets/img/avatar.jpg?v=20261222" alt="小雨田">
 
 # 小雨田 / leipengic
 
