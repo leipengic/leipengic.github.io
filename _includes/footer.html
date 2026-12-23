@@ -1,14 +1,3 @@
 <div class="footer-inner">
   <p class="footer-copy">© {{ 'now' | date: "%Y" }} {{ site.title }} · {{ site.subtitle }}</p>
-  <div class="footer-social">
-    {% if site.social.links %}
-      {% for link in site.social.links %}
-        {% if link.img %}
-          <span class="footer-link"><img class="footer-qr" src="{{ link.img | relative_url }}" alt="{{ link.label }}"></span>
-        {% else %}
-          <span class="footer-link">{{ link.label }}</span>
-        {% endif %}
-      {% endfor %}
-    {% endif %}
-  </div>
 </div>
