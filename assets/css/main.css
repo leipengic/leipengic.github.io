@@ -251,8 +251,13 @@ img {
 
 /* ---------- 文章页阅读宽度（宽容器内居中）---------- */
 .post {
-  max-width: 760px;
+  max-width: 794px;
   margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  padding: 64px 72px 56px;
 }
 
 .section-title {
@@ -500,6 +505,59 @@ img {
 .post-nav a {
   color: var(--text-secondary);
   font-size: 14px;
+}
+
+/* ---------- 文章页：A4 公文质感 ---------- */
+.post-header {
+  text-align: center;
+}
+
+.post-title {
+  text-align: center;
+}
+
+.post-meta {
+  justify-content: center;
+}
+
+.post-tags {
+  justify-content: center;
+}
+
+.post-content {
+  line-height: 1.9;
+}
+
+.post-content p {
+  text-indent: 2em;
+  line-height: 1.9;
+}
+
+.post-content h2 {
+  text-align: center;
+  border-left: none;
+  padding-left: 0;
+  margin: 44px 0 20px;
+  font-size: 23px;
+}
+
+.post-content h3 {
+  margin: 34px 0 16px;
+}
+
+.post-content blockquote {
+  text-align: center;
+}
+
+.post-content blockquote p {
+  text-indent: 0;
+}
+
+@media (max-width: 640px) {
+  .post {
+    padding: 32px 24px 40px;
+    border-radius: 6px;
+  }
 }
 
 .post-nav a:hover {
