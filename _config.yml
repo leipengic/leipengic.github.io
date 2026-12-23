@@ -51,6 +51,7 @@ defaults:
   - scope:
       type: "posts"
     values:
+      layout: "post"
       permalink: /:year/:month/:day/:title.html
 
 # ===== 文章永久链接说明：仅对 posts 生效，不影响 tabs 页面 =====
