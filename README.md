@@ -94,22 +94,12 @@ bundle exec jekyll s -d "_site" --trace
 
 感谢以下项目与工具（图标均取自官方站点 / CDN）：
 
-[![JetBrains](assets/img/thanks/jetbrains.png)  
-**JetBrains**](https://www.jetbrains.com/)  
-开发工具 [![us.kg](assets/img/thanks/uskg.png)  
-**us.kg**](https://nic.us.kg/)  
-域名注册 [![Cloudflare](assets/img/thanks/cloudflare.png)  
-**Cloudflare**](https://www.cloudflare.com/)  
-DNS 与 CDN [![GitHub](assets/img/thanks/github.png)  
-**GitHub**](https://github.com/)  
-源码与部署 [![WorkBuddy](assets/img/thanks/workbuddy.png)  
-**WorkBuddy**](https://www.workbuddy.cn/)  
-AI 辅助搭建
-
-| 项目 / 服务 | 贡献 | 说明 |
-|---|---|---|
-| [JetBrains](https://www.jetbrains.com/) | 开发工具 | WebStorm 等编辑器，用于 Markdown 写作与站点维护 |
-| [us.kg](https://nic.us.kg/)（DigitalPlat） | 域名注册 | 提供 `.us.kg` 域名，自定义域名 `hyx.leipeng.us.kg` 由此而来 |
-| [Cloudflare](https://www.cloudflare.com/) | DNS 解析、SSL、CDN、安全防护 | 免费套餐，无需自建解析与安全设施 |
-| [GitHub](https://github.com/) | 源码存储、Pages 托管、Actions 构建 | 仓库即版本备份，推送即发布 |
-| [WorkBuddy](https://www.workbuddy.cn/) | AI 辅助搭建与内容整理 | 站点改造、页面截图与博文整理 |
+<table>
+  <tr>
+    <td align="center"><a href="https://www.jetbrains.com/"><img src="assets/img/thanks/jetbrains.png" width="72" alt="JetBrains"><br><b>JetBrains</b></a><br>开发工具</td>
+    <td align="center"><a href="https://nic.us.kg/"><img src="assets/img/thanks/uskg.png" width="72" alt="us.kg"><br><b>us.kg</b></a><br>域名注册</td>
+    <td align="center"><a href="https://www.cloudflare.com/"><img src="assets/img/thanks/cloudflare.png" width="72" alt="Cloudflare"><br><b>Cloudflare</b></a><br>DNS 与 CDN</td>
+    <td align="center"><a href="https://github.com/"><img src="assets/img/thanks/github.png" width="72" alt="GitHub"><br><b>GitHub</b></a><br>源码与部署</td>
+    <td align="center"><a href="https://www.workbuddy.cn/"><img src="assets/img/thanks/workbuddy.png" width="72" alt="WorkBuddy"><br><b>WorkBuddy</b></a><br>AI 辅助搭建</td>
+  </tr>
+</table>
