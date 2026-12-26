@@ -25,7 +25,72 @@ layout: default
     {{ content }}
   </div>
 
-  <nav class="post-nav">
-    <a href="{{ site.baseurl }}/">← 返回首页</a>
+  {% comment %}
+    文章底部导航：上一篇 / 返回首页 / 下一篇。
+    上一篇、下一篇只在同标签（栏目）内找：先取与 _config.yml 里 sections
+    匹配的标签，没有匹配的栏目时退回文章的第一个标签；按日期从早到晚排，
+    当前文章的前一篇是“上一篇”，后一篇是“下一篇”。
+    标签里只有一篇文章，或已是第一篇 / 最后一篇时，对应按钮置灰不激活，
+    返回首页始终可用。
+  {% endcomment %}
+  {% assign nav_tag = nil %}
+  {% for tag in page.tags %}
+    {% for section in site.sections %}
+      {% if section.tag == tag %}
+        {% assign nav_tag = tag %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% if nav_tag %}{% break %}{% endif %}
+  {% endfor %}
+  {% if nav_tag == nil and page.tags.size > 0 %}
+    {% assign nav_tag = page.tags[0] %}
+  {% endif %}
+
+  {% assign tagged_posts = site.posts | where_exp: "post", "post.tags contains nav_tag" | sort: "date" %}
+  {% assign prev_post = nil %}
+  {% assign next_post = nil %}
+  {% for post in tagged_posts %}
+    {% if post.url == page.url %}
+      {% assign idx = forloop.index0 %}
+      {% if idx > 0 %}
+        {% assign prev_post = tagged_posts[idx | minus: 1] %}
+      {% endif %}
+      {% assign next_idx = idx | plus: 1 %}
+      {% if next_idx < tagged_posts.size %}
+        {% assign next_post = tagged_posts[next_idx] %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+  <nav class="post-nav" aria-label="文章导航">
+    {% if prev_post %}
+      <a class="post-nav-btn" href="{{ prev_post.url | relative_url }}">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">{{ prev_post.title }}</span>
+      </a>
+    {% else %}
+      <span class="post-nav-btn disabled" aria-disabled="true">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">没有更多了</span>
+      </span>
+    {% endif %}
+
+    <a class="post-nav-btn post-nav-home" href="{{ site.baseurl }}/">
+      <span class="post-nav-label">返回首页</span>
+      <span class="post-nav-title">{{ site.title }}</span>
+    </a>
+
+    {% if next_post %}
+      <a class="post-nav-btn" href="{{ next_post.url | relative_url }}">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">{{ next_post.title }}</span>
+      </a>
+    {% else %}
+      <span class="post-nav-btn disabled" aria-disabled="true">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">没有更多了</span>
+      </span>
+    {% endif %}
   </nav>
 </article>
