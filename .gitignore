@@ -15,3 +15,6 @@ __pycache__/
 /.bundle/
 /vendor/
 Gemfile.lock
+
+# ===== 构建日志（不要提交）=====
+build_log.txt
