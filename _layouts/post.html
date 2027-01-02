@@ -54,7 +54,8 @@ layout: default
     {% if post.url == page.url %}
       {% assign idx = forloop.index0 %}
       {% if idx > 0 %}
-        {% assign prev_post = tagged_posts[idx | minus: 1] %}
+        {% assign prev_idx = idx | minus: 1 %}
+        {% assign prev_post = tagged_posts[prev_idx] %}
       {% endif %}
       {% assign next_idx = idx | plus: 1 %}
       {% if next_idx < tagged_posts.size %}
