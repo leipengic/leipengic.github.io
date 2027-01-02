@@ -3,10 +3,13 @@ layout: default
 ---
 
 <section class="hero">
-  <p class="hero-eyebrow">PERSONAL BLOG</p>
-  <h1 class="hero-title">{{ site.title }}</h1>
-  <p class="hero-subtitle">{{ site.subtitle }}</p>
-  <p class="hero-desc">{{ site.description }}</p>
+  {% include author_card.html %}
+  <div class="hero-text">
+    <p class="hero-eyebrow">PERSONAL BLOG</p>
+    <h1 class="hero-title">{{ site.title }}</h1>
+    <p class="hero-subtitle">{{ site.subtitle }}</p>
+    <p class="hero-desc">{{ site.description }}</p>
+  </div>
 </section>
 
 <section class="sections">

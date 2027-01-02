@@ -138,9 +138,24 @@ img {
 
 /* ---------- 首页 Hero ---------- */
 .hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
   padding: 56px 0 48px;
   border-bottom: 1px solid var(--border-soft);
   margin-bottom: 48px;
+}
+
+.hero .author-card {
+  flex-shrink: 0;
+  width: 260px;
+  margin-bottom: 0;
+}
+
+.hero-text {
+  flex: 1;
+  min-width: 0;
+  padding-top: 8px;
 }
 
 .hero-eyebrow {
@@ -1151,7 +1166,7 @@ img {
 
   .container.layout {
     display: grid;
-    grid-template-columns: 230px minmax(0, 1fr) 620px;
+    grid-template-columns: minmax(0, 1fr) 620px;
     gap: 24px;
     align-items: start;
   }
