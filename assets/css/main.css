@@ -1141,29 +1141,6 @@ img {
   overflow: hidden;
 }
 
-/* ---------- 两侧竖排题字（超宽屏装饰） ---------- */
-.side-motto {
-  display: none;
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  writing-mode: vertical-rl;
-  font-size: 15px;
-  letter-spacing: 10px;
-  color: var(--text-muted);
-  opacity: 0.5;
-  z-index: 50;
-  pointer-events: none;
-}
-
-.side-motto-left {
-  left: 26px;
-}
-
-.side-motto-right {
-  right: 26px;
-}
-
 /* ---------- 宽屏三栏 ---------- */
 @media (min-width: 1400px) {
   .container {
@@ -1181,11 +1158,5 @@ img {
     display: block;
     position: sticky;
     top: 84px;
-  }
-}
-
-@media (min-width: 1800px) {
-  .side-motto {
-    display: block;
   }
 }

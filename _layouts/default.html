@@ -26,15 +26,6 @@
     {% include footer.html %}
   </footer>
 
-  {% comment %}
-    两侧竖排题字：取副标题按中文逗号分两半，左“青衣翼张”，右“纵横无相”。
-    只在超宽屏显示，副标题里没有中文逗号时不显示（模板占位副标题即如此）。
-  {% endcomment %}
-  {% if site.subtitle contains "，" %}
-    <div class="side-motto side-motto-left" aria-hidden="true">{{ site.subtitle | split: "，" | first }}</div>
-    <div class="side-motto side-motto-right" aria-hidden="true">{{ site.subtitle | split: "，" | last | remove: "。" }}</div>
-  {% endif %}
-
   <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
 </body>
 </html>
