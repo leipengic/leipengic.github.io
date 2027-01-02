@@ -1,0 +1,43 @@
+# 右侧边栏“我喜欢的游戏 / 书”的内容。
+# 图片放在 assets/img/games/ 与 assets/img/books/，这里只写相对路径。
+# “我创作的书”两本封面由用户提供，先用占位图，收到封面后直接替换同名文件即可。
+games:
+  - category: 手游
+    items:
+      - name: QQ飞车
+        img: /assets/img/games/qqfeiche.jpg
+      - name: 王者荣耀
+        img: /assets/img/games/wangzhe.png
+  - category: 桌游
+    items:
+      - name: 逆战
+        img: /assets/img/games/nizhan.png
+      - name: LOL
+        img: /assets/img/games/lol.png
+      - name: 战术小队
+        img: /assets/img/games/squad.jpg
+books:
+  - category: 电子小说
+    items:
+      - name: 斗破苍穹
+        img: /assets/img/books/doupo.jpg
+      - name: 武动乾坤
+        img: /assets/img/books/wudong.jpg
+      - name: 沧元图
+        img: /assets/img/books/cangyuan.jpg
+      - name: 莽荒纪
+        img: /assets/img/books/manghuang.jpg
+      - name: 择日飞升
+        img: /assets/img/books/zeri.jpg
+  - category: 名著
+    items:
+      - name: 钢铁是怎样炼成的
+        img: /assets/img/books/gangtie.jpg
+      - name: 基督山伯爵
+        img: /assets/img/books/jidushan.jpg
+  - category: 我创作的书
+    items:
+      - name: 大唐最强国姓爷
+        img: /assets/img/books/datang.jpg
+      - name: 长生剑仙
+        img: /assets/img/books/changsheng.jpg

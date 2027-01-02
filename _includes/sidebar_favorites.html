@@ -1,0 +1,33 @@
+{% comment %}
+  右侧边栏：我喜欢的游戏（logo）与书（封面）。
+  内容来自 _data/favorites.yml；图片在 assets/img/games/ 与 assets/img/books/。
+  “我创作的书”封面由用户提供，收到后直接替换同名文件即可，无需改代码。
+{% endcomment %}
+<div class="sidebar-card fav-card">
+  <h3 class="sidebar-title">我喜欢的游戏</h3>
+  {% for group in site.data.favorites.games %}
+    <p class="fav-group">{{ group.category }}</p>
+    <div class="fav-grid fav-games">
+      {% for item in group.items %}
+        <div class="fav-item">
+          <img src="{{ item.img | relative_url }}" alt="{{ item.name }}" loading="lazy">
+          <span>{{ item.name }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>
+<div class="sidebar-card fav-card">
+  <h3 class="sidebar-title">我喜欢的书</h3>
+  {% for group in site.data.favorites.books %}
+    <p class="fav-group">{{ group.category }}</p>
+    <div class="fav-grid fav-books">
+      {% for item in group.items %}
+        <div class="fav-item">
+          <img src="{{ item.img | relative_url }}" alt="{{ item.name }}" loading="lazy">
+          <span>{{ item.name }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>

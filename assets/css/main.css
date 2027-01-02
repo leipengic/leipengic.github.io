@@ -1079,53 +1079,66 @@ img {
   color: #fff;
 }
 
-/* ---------- 右侧：目录 ---------- */
-.toc-card[hidden] {
-  display: none;
-}
-
-.toc {
-  max-height: calc(100vh - 170px);
+/* ---------- 右侧：我喜欢的游戏 / 书 ---------- */
+.sidebar-right {
+  max-height: calc(100vh - 100px);
   overflow-y: auto;
+  scrollbar-width: thin;
 }
 
-.toc ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.toc a {
-  display: block;
-  padding: 5px 0 5px 10px;
-  font-size: 13.5px;
-  color: var(--text-secondary);
-  border-left: 2px solid var(--border-soft);
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.toc a:hover {
-  color: var(--text);
-}
-
-.toc a.active {
+.fav-group {
+  font-size: 12.5px;
+  font-weight: 700;
   color: var(--accent);
-  border-left-color: var(--accent);
-  font-weight: 600;
+  letter-spacing: 1px;
+  margin: 14px 0 10px;
 }
 
-.toc .toc-h3 a {
-  padding-left: 22px;
-  font-size: 13px;
+.fav-group:first-of-type {
+  margin-top: 2px;
 }
 
-/* ---------- 锚点跳转不被吸顶导航遮住 ---------- */
-.post-content h2,
-.post-content h3,
-.page-content h2,
-.page-content h3,
-.section-col {
-  scroll-margin-top: 84px;
+.fav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.fav-item {
+  min-width: 0;
+  text-align: center;
+}
+
+.fav-item img {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+}
+
+.fav-games .fav-item img {
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 6px;
+  border-radius: 10px;
+}
+
+.fav-books .fav-item img {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.fav-item span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-top: 6px;
+  overflow: hidden;
 }
 
 /* ---------- 两侧竖排题字（超宽屏装饰） ---------- */
