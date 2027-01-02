@@ -1142,6 +1142,37 @@ img {
   opacity: 0.92;
 }
 
+.fav-more {
+  margin: 14px 0 0;
+  text-align: right;
+  font-size: 13px;
+}
+
+.fav-more a {
+  color: var(--accent);
+}
+
+/* ---------- 经典小说页 ---------- */
+.classic-intro {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.classic-group {
+  font-size: 17px;
+  margin: 28px 0 14px;
+}
+
+.classic-novels .fav-grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.classic-novels .fav-item span {
+  font-size: 14px;
+}
+
 .fav-games .fav-item img {
   aspect-ratio: 1;
   object-fit: contain;

@@ -25,18 +25,21 @@
 <div class="sidebar-card fav-card">
   <h3 class="sidebar-title">我喜欢的书</h3>
   {% for group in site.data.favorites.books %}
-    <p class="fav-group">{{ group.category }}</p>
-    <div class="fav-grid fav-books">
-      {% for item in group.items %}
-        <div class="fav-item">
-          {% if item.url %}
-            <a href="{{ item.url }}" target="_blank" rel="noopener" title="{{ item.name }}"><img src="{{ item.img | relative_url }}" alt="{{ item.name }}" loading="lazy"></a>
-          {% else %}
-            <img src="{{ item.img | relative_url }}" alt="{{ item.name }}" loading="lazy">
-          {% endif %}
-          <span>{{ item.name }}</span>
-        </div>
-      {% endfor %}
-    </div>
+    {% if group.category == "我创作的书" %}
+      <p class="fav-group">{{ group.category }}</p>
+      <div class="fav-grid fav-books">
+        {% for item in group.items %}
+          <div class="fav-item">
+            {% if item.url %}
+              <a href="{{ item.url }}" target="_blank" rel="noopener" title="{{ item.name }}"><img src="{{ item.img | relative_url }}" alt="{{ item.name }}" loading="lazy"></a>
+            {% else %}
+              <img src="{{ item.img | relative_url }}" alt="{{ item.name }}" loading="lazy">
+            {% endif %}
+            <span>{{ item.name }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
   {% endfor %}
+  <p class="fav-more"><a href="{{ '/classic-novels/' | relative_url }}">更多经典小说 →</a></p>
 </div>
