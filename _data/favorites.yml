@@ -5,52 +5,52 @@ games:
   - category: 手游
     items:
       - name: QQ飞车
-        img: /assets/img/games/qqfeiche.jpg
+        img: /assets/img/games/qqfeiche.jpg?v=20270102
         url: https://speed.qq.com/
       - name: 王者荣耀
-        img: /assets/img/games/wangzhe.png
+        img: /assets/img/games/wangzhe.png?v=20270102
         url: https://pvp.qq.com/
   - category: 桌游
     items:
       - name: 逆战
-        img: /assets/img/games/nizhan.png
+        img: /assets/img/games/nizhan.png?v=20270102
         url: https://nz.qq.com/
       - name: LOL
-        img: /assets/img/games/lol.png
+        img: /assets/img/games/lol.png?v=20270102
         url: https://lol.qq.com/
       - name: 战术小队
-        img: /assets/img/games/squad.jpg
+        img: /assets/img/games/squad.jpg?v=20270102
         url: https://joinsquad.com/
 books:
   - category: 电子小说
     items:
       - name: 斗破苍穹
-        img: /assets/img/books/doupo.jpg
+        img: /assets/img/books/doupo.jpg?v=20270102
         url: https://book.qidian.com/info/1209977/
       - name: 武动乾坤
-        img: /assets/img/books/wudong.jpg
+        img: /assets/img/books/wudong.jpg?v=20270102
         url: https://book.qidian.com/info/2048120/
       - name: 沧元图
-        img: /assets/img/books/cangyuan.jpg
+        img: /assets/img/books/cangyuan.jpg?v=20270102
         url: https://book.qidian.com/info/1015499829/
       - name: 莽荒纪
-        img: /assets/img/books/manghuang.jpg
+        img: /assets/img/books/manghuang.jpg?v=20270102
         url: https://book.qidian.com/info/2502372/
       - name: 择日飞升
-        img: /assets/img/books/zeri.jpg
+        img: /assets/img/books/zeri.jpg?v=20270102
         url: https://book.qidian.com/info/1032778366/
   - category: 名著
     items:
       - name: 钢铁是怎样炼成的
-        img: /assets/img/books/gangtie.jpg
+        img: /assets/img/books/gangtie.jpg?v=20270102
       - name: 基督山伯爵
-        img: /assets/img/books/jidushan.jpg
+        img: /assets/img/books/jidushan.jpg?v=20270102
       - name: 月亮与六便士
-        img: /assets/img/books/yueliang.jpg
+        img: /assets/img/books/yueliang.jpg?v=20270102
         url: https://book.douban.com/subject/30418935/
   - category: 我创作的书
     items:
       - name: 大唐最强国姓爷
-        img: /assets/img/books/datang.jpg
+        img: /assets/img/books/datang.jpg?v=20270102
       - name: 长生剑仙
-        img: /assets/img/books/changsheng.jpg
+        img: /assets/img/books/changsheng.jpg?v=20270102
