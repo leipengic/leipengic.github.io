@@ -908,3 +908,271 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+   两侧边栏（宽屏）与竖排题字
+   1400px 以下保持原来的单栏居中；1400px 起显示左右边栏。
+   ============================================================ */
+
+/* ---------- 布局骨架 ---------- */
+.layout-main {
+  min-width: 0;
+}
+
+.sidebar {
+  display: none;
+}
+
+.sidebar-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.sidebar-card:last-child {
+  margin-bottom: 0;
+}
+
+.sidebar-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.sidebar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar-list li {
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border-soft);
+}
+
+.sidebar-list li:last-child {
+  border-bottom: none;
+}
+
+.sidebar-list a {
+  color: var(--text);
+  font-size: 13.5px;
+}
+
+.sidebar-list a:hover {
+  color: var(--accent);
+}
+
+.sidebar-posts li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.sidebar-posts a {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-posts time {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ---------- 左侧：作者卡片 ---------- */
+.author-card {
+  text-align: center;
+}
+
+.author-avatar {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--accent-soft);
+  border: 2px solid var(--border);
+}
+
+.author-avatar-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.author-avatar img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0;
+}
+
+.author-name {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.author-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+
+.author-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.author-link {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.author-link:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.author-more {
+  display: inline-block;
+  padding: 8px 22px;
+  background: var(--accent-grad);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: opacity 0.2s ease;
+}
+
+.author-more:hover {
+  opacity: 0.88;
+  color: #fff;
+}
+
+/* ---------- 右侧：目录 ---------- */
+.toc-card[hidden] {
+  display: none;
+}
+
+.toc {
+  max-height: calc(100vh - 170px);
+  overflow-y: auto;
+}
+
+.toc ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc a {
+  display: block;
+  padding: 5px 0 5px 10px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  border-left: 2px solid var(--border-soft);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.toc a:hover {
+  color: var(--text);
+}
+
+.toc a.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+.toc .toc-h3 a {
+  padding-left: 22px;
+  font-size: 13px;
+}
+
+/* ---------- 锚点跳转不被吸顶导航遮住 ---------- */
+.post-content h2,
+.post-content h3,
+.page-content h2,
+.page-content h3,
+.section-col {
+  scroll-margin-top: 84px;
+}
+
+/* ---------- 两侧竖排题字（超宽屏装饰） ---------- */
+.side-motto {
+  display: none;
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-size: 15px;
+  letter-spacing: 10px;
+  color: var(--text-muted);
+  opacity: 0.5;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.side-motto-left {
+  left: 26px;
+}
+
+.side-motto-right {
+  right: 26px;
+}
+
+/* ---------- 宽屏三栏 ---------- */
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1640px;
+  }
+
+  .container.layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr) 230px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .sidebar {
+    display: block;
+    position: sticky;
+    top: 84px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .side-motto {
+    display: block;
+  }
+}

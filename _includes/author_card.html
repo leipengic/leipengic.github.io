@@ -1,0 +1,21 @@
+{% comment %}
+  左侧边栏作者卡片：头像、名字、一句话介绍、社交链接、详细按钮（跳到关于页）。
+  内容全部取自 _config.yml 的 site 变量，不写死个人信息，模板仓库可直接复用。
+  头像加载失败时自动移除 img，露出后面的首字占位。
+{% endcomment %}
+<div class="sidebar-card author-card">
+  <div class="author-avatar">
+    <span class="author-avatar-fallback" aria-hidden="true">{{ site.author | slice: 0 }}</span>
+    <img src="{{ '/assets/img/avatar.jpg?v=20261222' | relative_url }}" alt="{{ site.author }}" onerror="this.remove()">
+  </div>
+  <p class="author-name">{{ site.author }}</p>
+  <p class="author-desc">{{ site.description }}</p>
+  <div class="author-links">
+    {% for link in site.social.links %}
+      {% if link.url %}
+        <a class="author-link" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <a class="author-more" href="{{ '/about/' | relative_url }}">详细 →</a>
+</div>

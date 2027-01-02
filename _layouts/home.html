@@ -13,7 +13,7 @@ layout: default
   <div class="sections-grid">
     {% for section in site.sections %}
       {% assign section_posts = site.posts | where: "tags", section.tag | sort: "date" | reverse %}
-      <div class="section-col">
+      <div class="section-col" id="section-{{ forloop.index }}">
         <h2 class="section-title">{{ section.name }}</h2>
         <p class="section-desc">{{ section.desc }}</p>
         {% if section_posts.size > 0 %}

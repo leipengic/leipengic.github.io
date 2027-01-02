@@ -1,0 +1,42 @@
+{% comment %}
+  右侧边栏：文章页 / 内容页显示文章目录（由 main.js 从正文标题生成），
+  首页显示本页目录（三个栏目锚点）与最新文章，其余页面显示最新文章。
+{% endcomment %}
+{% if page.layout == 'post' or page.layout == 'page' %}
+  <div class="sidebar-card toc-card" id="toc-card" hidden>
+    <h3 class="sidebar-title">目录</h3>
+    <nav class="toc" id="toc" aria-label="文章目录"></nav>
+  </div>
+{% elsif page.layout == 'home' %}
+  <div class="sidebar-card">
+    <h3 class="sidebar-title">本页目录</h3>
+    <ul class="sidebar-list">
+      {% for section in site.sections %}
+        <li><a href="#section-{{ forloop.index }}">{{ section.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="sidebar-card">
+    <h3 class="sidebar-title">最新文章</h3>
+    <ul class="sidebar-list sidebar-posts">
+      {% for post in site.posts limit: 5 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <time>{{ post.date | date: "%m-%d" }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% else %}
+  <div class="sidebar-card">
+    <h3 class="sidebar-title">最新文章</h3>
+    <ul class="sidebar-list sidebar-posts">
+      {% for post in site.posts limit: 5 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <time>{{ post.date | date: "%m-%d" }}</time>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
