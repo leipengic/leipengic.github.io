@@ -1167,12 +1167,12 @@ img {
 /* ---------- 宽屏三栏 ---------- */
 @media (min-width: 1400px) {
   .container {
-    max-width: 2200px;
+    max-width: 2480px;
   }
 
   .container.layout {
     display: grid;
-    grid-template-columns: 230px minmax(0, 1fr) 500px;
+    grid-template-columns: 230px minmax(0, 1fr) 620px;
     gap: 24px;
     align-items: start;
   }
