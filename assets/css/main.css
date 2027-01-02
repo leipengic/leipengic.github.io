@@ -1100,8 +1100,8 @@ img {
 
 .fav-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
 }
 
 .fav-item {
@@ -1167,12 +1167,12 @@ img {
 /* ---------- 宽屏三栏 ---------- */
 @media (min-width: 1400px) {
   .container {
-    max-width: 1640px;
+    max-width: 2200px;
   }
 
   .container.layout {
     display: grid;
-    grid-template-columns: 230px minmax(0, 1fr) 230px;
+    grid-template-columns: 230px minmax(0, 1fr) 500px;
     gap: 24px;
     align-items: start;
   }
