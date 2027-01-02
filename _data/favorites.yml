@@ -6,29 +6,39 @@ games:
     items:
       - name: QQ飞车
         img: /assets/img/games/qqfeiche.jpg
+        url: https://speed.qq.com/
       - name: 王者荣耀
         img: /assets/img/games/wangzhe.png
+        url: https://pvp.qq.com/
   - category: 桌游
     items:
       - name: 逆战
         img: /assets/img/games/nizhan.png
+        url: https://nz.qq.com/
       - name: LOL
         img: /assets/img/games/lol.png
+        url: https://lol.qq.com/
       - name: 战术小队
         img: /assets/img/games/squad.jpg
+        url: https://joinsquad.com/
 books:
   - category: 电子小说
     items:
       - name: 斗破苍穹
         img: /assets/img/books/doupo.jpg
+        url: https://book.qidian.com/info/1209977/
       - name: 武动乾坤
         img: /assets/img/books/wudong.jpg
+        url: https://book.qidian.com/info/2048120/
       - name: 沧元图
         img: /assets/img/books/cangyuan.jpg
+        url: https://book.qidian.com/info/1015499829/
       - name: 莽荒纪
         img: /assets/img/books/manghuang.jpg
+        url: https://book.qidian.com/info/2502372/
       - name: 择日飞升
         img: /assets/img/books/zeri.jpg
+        url: https://book.qidian.com/info/1032778366/
   - category: 名著
     items:
       - name: 钢铁是怎样炼成的

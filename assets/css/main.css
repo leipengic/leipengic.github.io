@@ -1132,6 +1132,16 @@ img {
   background: var(--bg-card);
 }
 
+.fav-item a {
+  display: block;
+  cursor: pointer;
+}
+
+.fav-item a:hover img {
+  border-color: var(--accent);
+  opacity: 0.92;
+}
+
 .fav-games .fav-item img {
   aspect-ratio: 1;
   object-fit: contain;

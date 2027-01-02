@@ -2,6 +2,7 @@
   右侧边栏：我喜欢的游戏（logo）与书（封面）。
   内容来自 _data/favorites.yml；图片在 assets/img/games/ 与 assets/img/books/。
   “我创作的书”封面由用户提供，收到后直接替换同名文件即可，无需改代码。
+  有 url 的条目，图片可点、新窗口跳转到第三方页面；没有 url 的只显示图片。
 {% endcomment %}
 <div class="sidebar-card fav-card">
   <h3 class="sidebar-title">我喜欢的游戏</h3>
@@ -10,7 +11,11 @@
     <div class="fav-grid fav-games">
       {% for item in group.items %}
         <div class="fav-item">
-          <img src="{{ item.img | relative_url }}" alt="{{ item.name }}" loading="lazy">
+          {% if item.url %}
+            <a href="{{ item.url }}" target="_blank" rel="noopener" title="{{ item.name }}"><img src="{{ item.img | relative_url }}" alt="{{ item.name }}" loading="lazy"></a>
+          {% else %}
+            <img src="{{ item.img | relative_url }}" alt="{{ item.name }}" loading="lazy">
+          {% endif %}
           <span>{{ item.name }}</span>
         </div>
       {% endfor %}
@@ -24,7 +29,11 @@
     <div class="fav-grid fav-books">
       {% for item in group.items %}
         <div class="fav-item">
-          <img src="{{ item.img | relative_url }}" alt="{{ item.name }}" loading="lazy">
+          {% if item.url %}
+            <a href="{{ item.url }}" target="_blank" rel="noopener" title="{{ item.name }}"><img src="{{ item.img | relative_url }}" alt="{{ item.name }}" loading="lazy"></a>
+          {% else %}
+            <img src="{{ item.img | relative_url }}" alt="{{ item.name }}" loading="lazy">
+          {% endif %}
           <span>{{ item.name }}</span>
         </div>
       {% endfor %}
