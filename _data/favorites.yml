@@ -45,6 +45,9 @@ books:
         img: /assets/img/books/gangtie.jpg
       - name: 基督山伯爵
         img: /assets/img/books/jidushan.jpg
+      - name: 月亮与六便士
+        img: /assets/img/books/yueliang.jpg
+        url: https://book.douban.com/subject/30418935/
   - category: 我创作的书
     items:
       - name: 大唐最强国姓爷
