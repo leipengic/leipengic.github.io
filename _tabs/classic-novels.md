@@ -9,7 +9,7 @@ permalink: /classic-novels/
   {% for group in site.data.favorites.books %}
     {% if group.category == "电子小说" or group.category == "名著" %}
       <h2 class="fav-group classic-group">{{ group.category }}</h2>
-      <div class="fav-grid classic-grid">
+      <div class="fav-grid classic-grid fav-books">
         {% for item in group.items %}
           <div class="fav-item">
             {% if item.url %}

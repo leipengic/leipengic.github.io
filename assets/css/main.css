@@ -1160,17 +1160,65 @@ img {
 }
 
 .classic-group {
-  font-size: 17px;
-  margin: 28px 0 14px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text);
+  margin: 36px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.classic-group:first-of-type {
+  margin-top: 12px;
 }
 
 .classic-novels .fav-grid {
   grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  gap: 24px 20px;
+}
+
+.classic-novels .fav-item {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.classic-novels .fav-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.classic-novels .fav-item img {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  width: 100%;
+  border-radius: 10px 10px 0 0;
+  border: none;
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .classic-novels .fav-item span {
-  font-size: 14px;
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.5;
+  padding: 10px 8px 12px;
+}
+
+@media (max-width: 1100px) {
+  .classic-novels .fav-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .classic-novels .fav-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 14px;
+  }
 }
 
 .fav-games .fav-item img {
@@ -1197,22 +1245,22 @@ img {
   overflow: hidden;
 }
 
-/* ---------- 宽屏三栏 ---------- */
+/* ---------- 宽屏三栏（仅首页与经典小说页有右侧边栏） ---------- */
 @media (min-width: 1400px) {
-  .container {
+  body.has-sidebar .container {
     max-width: 100%;
     padding-left: 120px;
     padding-right: 0;
   }
 
-  .container.layout {
+  body.has-sidebar .container.layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 620px;
     gap: 24px;
     align-items: start;
   }
 
-  .sidebar {
+  body.has-sidebar .sidebar {
     display: block;
     position: sticky;
     top: 84px;

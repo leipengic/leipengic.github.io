@@ -3,7 +3,7 @@
 <head>
   {% include head.html %}
 </head>
-<body>
+<body{% if page.layout == "home" or page.url == "/classic-novels/" %} class="has-sidebar"{% endif %}>
   <header class="site-header">
     {% include header.html %}
   </header>
@@ -13,9 +13,11 @@
       <div class="layout-main">
         {{ content }}
       </div>
+      {% if page.layout == "home" or page.url == "/classic-novels/" %}
       <aside class="sidebar sidebar-right" aria-label="我喜欢的游戏和书">
         {% include sidebar_favorites.html %}
       </aside>
+      {% endif %}
     </div>
   </main>
 
