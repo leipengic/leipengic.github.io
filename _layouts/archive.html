@@ -26,6 +26,9 @@ layout: default
             <li class="archive-item">
               <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
               <a class="archive-link" href="{{ post.url }}">{{ post.title }}</a>
+              {% assign arc_chars = post.content | strip_html | size %}
+              {% assign arc_minutes = arc_chars | plus: 399 | divided_by: 400 %}
+              <span class="post-list-meta">{{ arc_minutes }} 分钟</span>
             </li>
           {% endfor %}
             </ul>

@@ -11,6 +11,10 @@ layout: default
         <span class="meta-sep">·</span>
         <span class="post-cat">{{ page.categories | join: " / " }}</span>
       {% endif %}
+      {% assign chars = content | strip_html | size %}
+      {% assign minutes = chars | plus: 399 | divided_by: 400 %}
+      <span class="meta-sep">·</span>
+      <span class="post-reading">约 {{ chars }} 字 · 阅读约 {{ minutes }} 分钟</span>
     </div>
     {% if page.tags and page.tags.size > 0 %}
       <div class="post-tags">
@@ -21,8 +25,20 @@ layout: default
     {% endif %}
   </header>
 
+  <details class="post-toc" open>
+    <summary>本文目录</summary>
+    <nav id="post-toc-list" aria-label="本文目录"></nav>
+  </details>
+
   <div class="post-content">
     {{ content }}
+  </div>
+
+  <div class="post-share">
+    <span class="post-share-label">分享这篇文章：</span>
+    <button class="share-btn" id="copy-link-btn" type="button">复制链接</button>
+    <a class="share-btn" href="https://service.weibo.com/share/share.php?url={{ page.url | absolute_url | url_encode }}&amp;title={{ page.title | url_encode }}" target="_blank" rel="noopener">微博</a>
+    <a class="share-btn" href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&amp;text={{ page.title | url_encode }}" target="_blank" rel="noopener">X</a>
   </div>
 
   {% comment %}
@@ -94,4 +110,15 @@ layout: default
       </span>
     {% endif %}
   </nav>
+
+  <section class="post-comments" aria-label="评论">
+    <h2 class="comments-title">评论</h2>
+    <script src="https://utteranc.es/client.js"
+            repo="leipengic/leipengic.github.io"
+            issue-term="pathname"
+            theme="github-dark"
+            crossorigin="anonymous"
+            async>
+    </script>
+  </section>
 </article>

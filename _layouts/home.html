@@ -26,6 +26,9 @@ layout: default
               <li class="section-post-item">
                 <time class="section-post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
                 <a class="section-post-link" href="{{ post.url }}">{{ post.title }}</a>
+                {% assign home_chars = post.content | strip_html | size %}
+                {% assign home_minutes = home_chars | plus: 399 | divided_by: 400 %}
+                <span class="post-list-meta">{{ home_minutes }} 分钟</span>
               </li>
             {% endfor %}
           </ul>

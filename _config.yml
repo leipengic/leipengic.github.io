@@ -8,6 +8,11 @@ baseurl: ""
 lang: zh-CN
 timezone: Asia/Shanghai
 
+# ===== 插件：站点地图 + RSS（均为 GitHub Pages 白名单插件）=====
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
 # ===== 社交链接（页脚展示，label 为显示文字）=====
 social:
   name: leipengic
